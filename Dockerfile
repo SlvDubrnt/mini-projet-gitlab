@@ -1,4 +1,4 @@
-ARG versio="latest"
+ARG version="latest"
 FROM nginx:${version}
 
 LABEL maintainer="Syldub"
