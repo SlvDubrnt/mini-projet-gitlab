@@ -1,0 +1,16 @@
+ARG versio="latest"
+FROM nginx:${version}
+
+LABEL maintainer="Syldub"
+
+RUN apt-get update -y && \
+    apt-get install -y git \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN rm -rf /usr/share/nginx/html/* \
+    && git clone https://github.com/diranetafen/static-website-example.git /usr/share/nginx/html/
+
+EXPOSE 80
+ 
+ENTRYPOINT [ "/usr/sbin/nginx", "-g", "daemon off;" ]
